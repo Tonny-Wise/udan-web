@@ -221,6 +221,17 @@ const initialFormData: UdanFormData = {
   },
 };
 
+const ALLOWED_MIME_TYPES = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "text/csv",
+];
+
+const MAX_FILE_SIZE = 10485760; // 10MB in bytes
+
 export default function DiasporaForm() {
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState<UdanFormData>(initialFormData);
@@ -228,6 +239,8 @@ export default function DiasporaForm() {
   const [submitMessage, setSubmitMessage] = useState("");
   const [saveStatus, setSaveStatus] = useState<"idle" | "saved">("idle");
   const [hasAutoLoaded, setHasAutoLoaded] = useState(false);
+  const [businessPlanError, setBusinessPlanError] = useState("");
+  const [otherDocumentsError, setOtherDocumentsError] = useState("");
 
   const steps = [
     "Personal Information",
@@ -342,11 +355,35 @@ export default function DiasporaForm() {
         body: formDataUpload,
       });
       const data = await res.json();
+      if (!res.ok) {
+        console.error("File upload error:", data.error);
+        return null;
+      }
       return data.filePath || null;
     } catch (err) {
       console.error("File upload error:", err);
       return null;
     }
+  };
+
+  const validateBusinessPlanFile = (file: File): string => {
+    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+      return "Invalid file type. Allowed: PDF, DOC, DOCX";
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      return `File size exceeds 10MB limit (${(file.size / 1024 / 1024).toFixed(2)}MB)`;
+    }
+    return "";
+  };
+
+  const validateOtherDocumentsFile = (file: File): string => {
+    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+      return `${file.name}: Invalid file type. Allowed: PDF, DOC, DOCX, XLS, XLSX, CSV`;
+    }
+    if (file.size > MAX_FILE_SIZE) {
+      return `${file.name}: File size exceeds 10MB limit (${(file.size / 1024 / 1024).toFixed(2)}MB)`;
+    }
+    return "";
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -1670,7 +1707,14 @@ export default function DiasporaForm() {
                     accept=".pdf,.doc,.docx"
                     onChange={(e) => {
                       const file = e.target.files?.[0];
+                      setBusinessPlanError("");
                       if (file) {
+                        const error = validateBusinessPlanFile(file);
+                        if (error) {
+                          setBusinessPlanError(error);
+                          e.target.value = "";
+                          return;
+                        }
                         updateFormData({
                           sectionHI: {
                             ...formData.sectionHI,
@@ -1682,7 +1726,10 @@ export default function DiasporaForm() {
                     }}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                   />
-                  {formData.sectionHI.businessPlanFileName && (
+                  {businessPlanError && (
+                    <p className="text-xs text-red-600 mt-1">❌ {businessPlanError}</p>
+                  )}
+                  {formData.sectionHI.businessPlanFileName && !businessPlanError && (
                     <p className="text-xs text-gray-600 mt-1">📎 {formData.sectionHI.businessPlanFileName}</p>
                   )}
                 </div>
@@ -1690,15 +1737,26 @@ export default function DiasporaForm() {
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Other Supporting Documents (Multiple files allowed)</label>
                   <input
                     type="file"
-                    accept=".pdf,.doc,.docx,.xls,.xlsx"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.csv"
                     multiple
                     onChange={(e) => {
                       const files = e.target.files;
+                      setOtherDocumentsError("");
                       if (files) {
-                        const newDocs = Array.from(files).map((file) => ({
-                          file,
-                          name: file.name,
-                        }));
+                        const newDocs = [];
+                        for (let i = 0; i < files.length; i++) {
+                          const file = files[i];
+                          const error = validateOtherDocumentsFile(file);
+                          if (error) {
+                            setOtherDocumentsError(error);
+                            e.target.value = "";
+                            return;
+                          }
+                          newDocs.push({
+                            file,
+                            name: file.name,
+                          });
+                        }
                         updateFormData({
                           sectionHI: {
                             ...formData.sectionHI,
@@ -1711,7 +1769,12 @@ export default function DiasporaForm() {
                     }}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                   />
-                  <p className="text-xs text-gray-500 mt-1">You can select multiple files at once. Supported formats: PDF, Word, Excel</p>
+                  {otherDocumentsError && (
+                    <p className="text-xs text-red-600 mt-1">❌ {otherDocumentsError}</p>
+                  )}
+                  {!otherDocumentsError && (
+                    <p className="text-xs text-gray-500 mt-1">Supported formats: PDF, DOC, DOCX, XLS, XLSX, CSV (max 10MB per file)</p>
+                  )}
                   {formData.sectionHI.otherDocuments.length > 0 && (
                     <div className="mt-2 space-y-1">
                       {formData.sectionHI.otherDocuments.map((doc, idx) => (
