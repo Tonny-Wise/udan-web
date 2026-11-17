@@ -477,8 +477,11 @@ export default function DiasporaForm() {
             ✓
           </div>
           <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#1b2238] mb-3">Congratulations!</h2>
-          <p className="text-sm text-gray-700 max-w-md mx-auto mb-8 font-semibold">
+          <p className="text-sm text-gray-700 max-w-md mx-auto mb-2 font-semibold">
             You are now a member of UDAN
+          </p>
+          <p className="text-sm text-gray-700 max-w-md mx-auto mb-8">
+            Welcome to the Uganda Diaspora Agribusiness Network.
           </p>
           <button
             onClick={() => {
