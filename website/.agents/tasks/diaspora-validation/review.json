@@ -1,0 +1,18 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "issue": "MIME type and extension lists duplicated",
+      "description": "The whitelist appears in both DiasporaForm.tsx and upload-diaspora-file/route.ts. If the whitelist changes in the future, both files must be updated; misalignment would silently allow invalid files server-side. Consider extracting to a shared constants file or environment variable."
+    },
+    {
+      "issue": "Multi-file validation stops at first error",
+      "description": "When multiple files are selected and one fails validation, the entire selection is rejected and the input cleared. Users uploading 5 files with one invalid must re-add all files after seeing the error. A batch-mode error showing all invalid files would improve UX."
+    },
+    {
+      "issue": "Error state cleared on input focus",
+      "description": "The setXxxError(\"\") calls on onChange mean a validation error is cleared as soon as the user interacts with the input again. This is good for UX but means the client error state cannot be relied on for UI logic; the error is transient, not persisted state."
+    }
+  ],
+  "reviewDoc": "/Users/grimian/Documents/GiTHUB/udan-web/website/.agents/tasks/diaspora-validation/review.md"
+}
