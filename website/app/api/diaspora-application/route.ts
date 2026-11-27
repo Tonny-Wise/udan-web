@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     } = body;
 
     // Validate required fields
-    if (!sectionA?.email || !sectionA?.fullName) {
+    if (!sectionA?.email || !sectionA?.firstName) {
       return NextResponse.json(
         { error: "Name and email are required" },
         { status: 400 }
@@ -33,8 +33,10 @@ export async function POST(req: NextRequest) {
     // Insert into members table
     const { error: dbError } = await supabase.from("members").insert({
       // Section A
-      full_name: sectionA.fullName,
+      full_name: sectionA.firstName,
       surname: sectionA.surname,
+      diaspora_number: sectionA.diasporaNumber || null,
+      city_of_residence: sectionA.cityOfResidence || null,
       date_of_birth: sectionA.dateOfBirth || null,
       gender: sectionA.gender || null,
       address: sectionA.address || null,
@@ -42,11 +44,8 @@ export async function POST(req: NextRequest) {
       phone: sectionA.phone,
       country: sectionA.country,
       home_district: sectionA.homeDistrict || null,
-      diaspora_association: sectionA.diasporaAssociation || null,
-      diaspora_network: sectionA.diasporaNetwork === "yes",
-      diaspora_network_name: sectionA.diasporaNetworkName || null,
-      agribusiness_network: sectionA.agribusinessNetwork === "yes",
-      agribusiness_network_name: sectionA.agribusinessNetworkName || null,
+      diaspora_networks: sectionA.diasporaNetworks || null,
+      agribusiness_networks: sectionA.agribusinessNetworks || null,
       // Section B
       education_level: sectionB.educationLevel || null,
       agriculture_training: sectionB.agricultureTraining || null,
@@ -68,6 +67,7 @@ export async function POST(req: NextRequest) {
       business_location_type: sectionD.businessLocationType || null,
       enterprise_type_crop: sectionD.enterpriseTypeCrop,
       enterprise_type_livestock: sectionD.enterpriseTypeLivestock,
+      enterprise_type_animal_husbandry: sectionD.enterpriseTypeAnimalHusbandry,
       enterprise_type_fish: sectionD.enterpriseTypeFish,
       enterprise_type_forestry: sectionD.enterpriseTypeForestry,
       enterprise_type_tech: sectionD.enterpriseTypeTech,
@@ -91,9 +91,13 @@ export async function POST(req: NextRequest) {
       employees_permanent: sectionD.employeesPermanent
         ? parseInt(sectionD.employeesPermanent)
         : null,
+      employee_permanent_age: sectionD.employeePermanentAge || null,
+      employee_permanent_gender: sectionD.employeePermanentGender || null,
       employees_temporary: sectionD.employeesTemporary
         ? parseInt(sectionD.employeesTemporary)
         : null,
+      employee_temporary_age: sectionD.employeeTemporaryAge || null,
+      employee_temporary_gender: sectionD.employeeTemporaryGender || null,
       // Section E
       business_description: sectionE.businessDescription || null,
       target_customers: sectionE.targetCustomers || null,
@@ -126,7 +130,8 @@ export async function POST(req: NextRequest) {
       mentor_engagement_market: sectionG.mentorEngagementMarket,
       mentor_engagement_staff: sectionG.mentorEngagementStaff,
       mentor_engagement_tech: sectionG.mentorEngagementTech,
-      past_mentorship: sectionG.pastMentorship === "yes",
+      participated_mentorship: sectionG.participatedMentorship === "yes",
+      years_providing_mentorship: sectionG.yearsProvidingMentorship || null,
       mentorship_hours: sectionG.mentorshipHours || null,
       mentorship_frequency: sectionG.mentorshipFrequency || null,
       // Section H-I
