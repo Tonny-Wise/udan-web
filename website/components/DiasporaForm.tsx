@@ -29,15 +29,14 @@ interface UdanFormData {
     agricultureTraining: string;
   };
   sectionC: {
-    expertiseCrop: boolean;
-    expertiseLivestock: boolean;
-    expertiseAquaculture: boolean;
-    expertiseHorticulture: boolean;
-    expertiseForestry: boolean;
-    expertiseServices: boolean;
-    expertiseServicesSpecify: string;
-    expertiseOther: boolean;
-    expertiseOtherSpecify: string;
+    primarySubsector: string;
+    subsectorCrop: boolean;
+    subsectorLivestock: boolean;
+    subsectorFish: boolean;
+    subsectorForestry: boolean;
+    subsectorTech: boolean;
+    subsectorOther: boolean;
+    subsectorOtherSpecify: string;
     cropCommodity: string;
   };
   sectionD: {
@@ -45,14 +44,6 @@ interface UdanFormData {
     businessName: string;
     businessRegistration: string;
     businessLocationType: string;
-    enterpriseTypeCrop: boolean;
-    enterpriseTypeLivestock: boolean;
-    enterpriseTypeFish: boolean;
-    enterpriseTypeForestry: boolean;
-    enterpriseTypeTech: boolean;
-    enterpriseTypeAnimalHusbandry: boolean;
-    enterpriseTypeOther: boolean;
-    enterpriseTypeOtherSpecify: string;
     valueChainProduction: boolean;
     valueChainAggregation: boolean;
     valueChainProcessing: boolean;
@@ -90,19 +81,15 @@ interface UdanFormData {
     joinNetwork: string;
     networkExpectations: string;
     willingInvest: string;
-    investSubsectorCrop: boolean;
-    investSubsectorLivestock: boolean;
-    investSubsectorFish: boolean;
-    investSubsectorForestry: boolean;
-    investSubsectorTech: boolean;
     interestCollaboration: string;
     collabSuppliers: boolean;
     collabCustomers: boolean;
     collabYouthMonitoring: boolean;
     collabCommunityInvestment: boolean;
     collabMentorship: boolean;
+  };
+  sectionH: {
     willingMentor: string;
-    mentorSubsector: string;
     mentorEngagementCrop: boolean;
     mentorEngagementProcessing: boolean;
     mentorEngagementManagement: boolean;
@@ -114,7 +101,7 @@ interface UdanFormData {
     mentorshipHours: string;
     mentorshipFrequency: string;
   };
-  sectionHI: {
+  sectionI: {
     businessPlanFile: File | null;
     businessPlanFileName: string;
     otherDocuments: OtherDocument[];
@@ -142,15 +129,14 @@ const initialFormData: UdanFormData = {
   },
   sectionB: { educationLevel: "", agricultureTraining: "" },
   sectionC: {
-    expertiseCrop: false,
-    expertiseLivestock: false,
-    expertiseAquaculture: false,
-    expertiseHorticulture: false,
-    expertiseForestry: false,
-    expertiseServices: false,
-    expertiseServicesSpecify: "",
-    expertiseOther: false,
-    expertiseOtherSpecify: "",
+    primarySubsector: "",
+    subsectorCrop: false,
+    subsectorLivestock: false,
+    subsectorFish: false,
+    subsectorForestry: false,
+    subsectorTech: false,
+    subsectorOther: false,
+    subsectorOtherSpecify: "",
     cropCommodity: "",
   },
   sectionD: {
@@ -158,14 +144,6 @@ const initialFormData: UdanFormData = {
     businessName: "",
     businessRegistration: "",
     businessLocationType: "",
-    enterpriseTypeCrop: false,
-    enterpriseTypeLivestock: false,
-    enterpriseTypeFish: false,
-    enterpriseTypeForestry: false,
-    enterpriseTypeTech: false,
-    enterpriseTypeAnimalHusbandry: false,
-    enterpriseTypeOther: false,
-    enterpriseTypeOtherSpecify: "",
     valueChainProduction: false,
     valueChainAggregation: false,
     valueChainProcessing: false,
@@ -200,19 +178,15 @@ const initialFormData: UdanFormData = {
     joinNetwork: "",
     networkExpectations: "",
     willingInvest: "",
-    investSubsectorCrop: false,
-    investSubsectorLivestock: false,
-    investSubsectorFish: false,
-    investSubsectorForestry: false,
-    investSubsectorTech: false,
     interestCollaboration: "",
     collabSuppliers: false,
     collabCustomers: false,
     collabYouthMonitoring: false,
     collabCommunityInvestment: false,
     collabMentorship: false,
+  },
+  sectionH: {
     willingMentor: "",
-    mentorSubsector: "",
     mentorEngagementCrop: false,
     mentorEngagementProcessing: false,
     mentorEngagementManagement: false,
@@ -224,7 +198,7 @@ const initialFormData: UdanFormData = {
     mentorshipHours: "",
     mentorshipFrequency: "",
   },
-  sectionHI: {
+  sectionI: {
     businessPlanFile: null,
     businessPlanFileName: "",
     otherDocuments: [],
@@ -257,9 +231,8 @@ export default function DiasporaForm() {
   const steps = [
     "Personal Information",
     "Education",
-    "Expertise",
-    "Business Description",
-    "Business Model",
+    "Business & Expertise",
+    "Business Operations",
     "Strategy & Plans",
     "Interests",
     "Mentorship",
@@ -307,15 +280,14 @@ export default function DiasporaForm() {
       case 1:
         return !!formData.sectionB.educationLevel;
       case 2:
-        const hasExpertise =
-          formData.sectionC.expertiseCrop ||
-          formData.sectionC.expertiseLivestock ||
-          formData.sectionC.expertiseAquaculture ||
-          formData.sectionC.expertiseHorticulture ||
-          formData.sectionC.expertiseForestry ||
-          formData.sectionC.expertiseServices ||
-          formData.sectionC.expertiseOther;
-        return hasExpertise;
+        const hasSubsector =
+          formData.sectionC.subsectorCrop ||
+          formData.sectionC.subsectorLivestock ||
+          formData.sectionC.subsectorFish ||
+          formData.sectionC.subsectorForestry ||
+          formData.sectionC.subsectorTech ||
+          formData.sectionC.subsectorOther;
+        return hasSubsector;
       case 3:
         return formData.sectionD.hasBusiness !== "" && (formData.sectionD.hasBusiness === "no" || formData.sectionD.yearsExperience !== "");
       case 4:
@@ -325,7 +297,7 @@ export default function DiasporaForm() {
       case 6:
         return formData.sectionG.joinNetwork !== "";
       case 7:
-        return formData.sectionG.willingMentor !== "";
+        return formData.sectionH.willingMentor !== "";
       case 8:
         return true;
       default:
@@ -412,9 +384,9 @@ export default function DiasporaForm() {
       let businessPlanUrl = "";
       const otherDocumentsUrls: string[] = [];
 
-      if (formData.sectionHI.businessPlanFile) {
+      if (formData.sectionI.businessPlanFile) {
         const uploadRes = await uploadFile(
-          formData.sectionHI.businessPlanFile,
+          formData.sectionI.businessPlanFile,
           "business_plan",
           formData.sectionA.email
         );
@@ -422,7 +394,7 @@ export default function DiasporaForm() {
       }
 
       // Upload all other documents
-      for (const doc of formData.sectionHI.otherDocuments) {
+      for (const doc of formData.sectionI.otherDocuments) {
         const uploadRes = await uploadFile(
           doc.file,
           "other_documents",
@@ -456,6 +428,16 @@ export default function DiasporaForm() {
       setSubmitStatus("error");
       setSubmitMessage("An error occurred while submitting the application");
     }
+  };
+
+  const getSelectedSubsector = (): string => {
+    if (formData.sectionC.subsectorCrop) return "Crop production";
+    if (formData.sectionC.subsectorLivestock) return "Animal husbandry and animal nutrition";
+    if (formData.sectionC.subsectorFish) return "Fish farming";
+    if (formData.sectionC.subsectorForestry) return "Forestry, agro-forestry";
+    if (formData.sectionC.subsectorTech) return "Crop, animal and fish technologies";
+    if (formData.sectionC.subsectorOther) return formData.sectionC.subsectorOtherSpecify || "Other";
+    return "Not specified";
   };
 
   const Checkbox = ({
@@ -753,19 +735,19 @@ export default function DiasporaForm() {
 
             {currentStep === 2 && (
               <div className="space-y-4">
-                <p className="text-xs text-gray-600 mb-4">Select all areas where you have expertise *:</p>
+                <p className="text-xs text-gray-600 mb-4">What's your primary business subsector? *</p>
 
                 <div className="space-y-3">
                   <Checkbox
                     label="Crop production"
-                    checked={formData.sectionC.expertiseCrop}
+                    checked={formData.sectionC.subsectorCrop}
                     onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseCrop: checked } })
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorCrop: checked } })
                     }
                   />
-                  {formData.sectionC.expertiseCrop && (
+                  {formData.sectionC.subsectorCrop && (
                     <div className="ml-6">
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Crop Commodity</label>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specific Crop Commodity</label>
                       <input
                         type="text"
                         placeholder="e.g., Coffee, Maize, Tea"
@@ -778,73 +760,50 @@ export default function DiasporaForm() {
                     </div>
                   )}
                   <Checkbox
-                    label="Livestock"
-                    checked={formData.sectionC.expertiseLivestock}
+                    label="Animal husbandry and animal nutrition"
+                    checked={formData.sectionC.subsectorLivestock}
                     onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseLivestock: checked } })
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorLivestock: checked } })
                     }
                   />
                   <Checkbox
-                    label="Aquaculture"
-                    checked={formData.sectionC.expertiseAquaculture}
+                    label="Fish farming"
+                    checked={formData.sectionC.subsectorFish}
                     onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseAquaculture: checked } })
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorFish: checked } })
                     }
                   />
                   <Checkbox
-                    label="Horticulture"
-                    checked={formData.sectionC.expertiseHorticulture}
+                    label="Forestry, agro-forestry"
+                    checked={formData.sectionC.subsectorForestry}
                     onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseHorticulture: checked } })
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorForestry: checked } })
                     }
                   />
                   <Checkbox
-                    label="Forestry"
-                    checked={formData.sectionC.expertiseForestry}
+                    label="Crop, animal and fish technologies"
+                    checked={formData.sectionC.subsectorTech}
                     onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseForestry: checked } })
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorTech: checked } })
                     }
                   />
-                  <Checkbox
-                    label="Services"
-                    checked={formData.sectionC.expertiseServices}
-                    onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseServices: checked } })
-                    }
-                  />
-                  {formData.sectionC.expertiseServices && (
-                    <div className="ml-6">
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Services</label>
-                      <input
-                        type="text"
-                        placeholder="Describe the services"
-                        value={formData.sectionC.expertiseServicesSpecify}
-                        onChange={(e) =>
-                          updateFormData({
-                            sectionC: { ...formData.sectionC, expertiseServicesSpecify: e.target.value },
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
-                      />
-                    </div>
-                  )}
                   <Checkbox
                     label="Other"
-                    checked={formData.sectionC.expertiseOther}
+                    checked={formData.sectionC.subsectorOther}
                     onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, expertiseOther: checked } })
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorOther: checked } })
                     }
                   />
-                  {formData.sectionC.expertiseOther && (
+                  {formData.sectionC.subsectorOther && (
                     <div className="ml-6">
                       <label className="block text-xs font-semibold text-gray-700 mb-1">Please Specify</label>
                       <input
                         type="text"
-                        placeholder="Describe other expertise"
-                        value={formData.sectionC.expertiseOtherSpecify}
+                        placeholder="Describe other subsector"
+                        value={formData.sectionC.subsectorOtherSpecify}
                         onChange={(e) =>
                           updateFormData({
-                            sectionC: { ...formData.sectionC, expertiseOtherSpecify: e.target.value },
+                            sectionC: { ...formData.sectionC, subsectorOtherSpecify: e.target.value },
                           })
                         }
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
@@ -933,73 +892,6 @@ export default function DiasporaForm() {
                             <span className="text-xs">{loc}</span>
                           </label>
                         ))}
-                      </div>
-                    </div>
-                    <div>
-                      <label className="text-xs font-bold block mb-2">Enterprise type</label>
-                      <div className="space-y-2">
-                        <Checkbox
-                          label="Crop production"
-                          checked={formData.sectionD.enterpriseTypeCrop}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeCrop: c } })
-                          }
-                        />
-                        <Checkbox
-                          label="Livestock"
-                          checked={formData.sectionD.enterpriseTypeLivestock}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeLivestock: c } })
-                          }
-                        />
-                        <Checkbox
-                          label="Animal Husbandry and Animal Nutrition"
-                          checked={formData.sectionD.enterpriseTypeAnimalHusbandry}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeAnimalHusbandry: c } })
-                          }
-                        />
-                        <Checkbox
-                          label="Fish farming"
-                          checked={formData.sectionD.enterpriseTypeFish}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeFish: c } })
-                          }
-                        />
-                        <Checkbox
-                          label="Forestry"
-                          checked={formData.sectionD.enterpriseTypeForestry}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeForestry: c } })
-                          }
-                        />
-                        <Checkbox
-                          label="Agritech"
-                          checked={formData.sectionD.enterpriseTypeTech}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeTech: c } })
-                          }
-                        />
-                        <Checkbox
-                          label="Other"
-                          checked={formData.sectionD.enterpriseTypeOther}
-                          onChange={(c) =>
-                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeOther: c } })
-                          }
-                        />
-                        {formData.sectionD.enterpriseTypeOther && (
-                          <input
-                            type="text"
-                            placeholder="Specify"
-                            value={formData.sectionD.enterpriseTypeOtherSpecify}
-                            onChange={(e) =>
-                              updateFormData({
-                                sectionD: { ...formData.sectionD, enterpriseTypeOtherSpecify: e.target.value },
-                              })
-                            }
-                            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none ml-6"
-                          />
-                        )}
                       </div>
                     </div>
                     <div>
@@ -1132,7 +1024,7 @@ export default function DiasporaForm() {
                         }
                         className="px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                       >
-                        <option value="">Years exp.</option>
+                        <option value="">Years of Experience in This Subsector</option>
                         <option value="1-2">1–2</option>
                         <option value="3-5">3–5</option>
                         <option value="5-10">5–10</option>
@@ -1140,7 +1032,7 @@ export default function DiasporaForm() {
                       </select>
                       <input
                         type="number"
-                        placeholder="Permanent emp."
+                        placeholder="Number of Permanent Employees"
                         min="0"
                         value={formData.sectionD.employeesPermanent}
                         onChange={(e) =>
@@ -1152,7 +1044,7 @@ export default function DiasporaForm() {
                       />
                       <input
                         type="number"
-                        placeholder="Temp emp."
+                        placeholder="Number of Temporary Employees"
                         min="0"
                         value={formData.sectionD.employeesTemporary}
                         onChange={(e) =>
@@ -1166,7 +1058,7 @@ export default function DiasporaForm() {
                     <div className="grid grid-cols-2 gap-3">
                       <input
                         type="text"
-                        placeholder="Permanent - Age range"
+                        placeholder="Permanent Employees: Age Range"
                         value={formData.sectionD.employeePermanentAge}
                         onChange={(e) =>
                           updateFormData({
@@ -1177,7 +1069,7 @@ export default function DiasporaForm() {
                       />
                       <input
                         type="text"
-                        placeholder="Permanent - Gender breakdown"
+                        placeholder="Permanent Employees: Gender Distribution"
                         value={formData.sectionD.employeePermanentGender}
                         onChange={(e) =>
                           updateFormData({
@@ -1190,7 +1082,7 @@ export default function DiasporaForm() {
                     <div className="grid grid-cols-2 gap-3">
                       <input
                         type="text"
-                        placeholder="Temporary - Age range"
+                        placeholder="Temporary Employees: Age Range"
                         value={formData.sectionD.employeeTemporaryAge}
                         onChange={(e) =>
                           updateFormData({
@@ -1201,7 +1093,7 @@ export default function DiasporaForm() {
                       />
                       <input
                         type="text"
-                        placeholder="Temporary - Gender breakdown"
+                        placeholder="Temporary Employees: Gender Distribution"
                         value={formData.sectionD.employeeTemporaryGender}
                         onChange={(e) =>
                           updateFormData({
@@ -1421,53 +1313,11 @@ export default function DiasporaForm() {
                     ))}
                   </div>
                   {formData.sectionG.willingInvest === "yes" && (
-                    <div className="space-y-2 mt-3">
-                      <label className="block text-xs font-semibold text-gray-700">Investment Interests (Select all that apply):</label>
-                      <Checkbox
-                        label="Crop production"
-                        checked={formData.sectionG.investSubsectorCrop}
-                        onChange={(c) =>
-                          updateFormData({
-                            sectionG: { ...formData.sectionG, investSubsectorCrop: c },
-                          })
-                        }
-                      />
-                      <Checkbox
-                        label="Livestock"
-                        checked={formData.sectionG.investSubsectorLivestock}
-                        onChange={(c) =>
-                          updateFormData({
-                            sectionG: { ...formData.sectionG, investSubsectorLivestock: c },
-                          })
-                        }
-                      />
-                      <Checkbox
-                        label="Fish farming"
-                        checked={formData.sectionG.investSubsectorFish}
-                        onChange={(c) =>
-                          updateFormData({
-                            sectionG: { ...formData.sectionG, investSubsectorFish: c },
-                          })
-                        }
-                      />
-                      <Checkbox
-                        label="Forestry"
-                        checked={formData.sectionG.investSubsectorForestry}
-                        onChange={(c) =>
-                          updateFormData({
-                            sectionG: { ...formData.sectionG, investSubsectorForestry: c },
-                          })
-                        }
-                      />
-                      <Checkbox
-                        label="Agritech"
-                        checked={formData.sectionG.investSubsectorTech}
-                        onChange={(c) =>
-                          updateFormData({
-                            sectionG: { ...formData.sectionG, investSubsectorTech: c },
-                          })
-                        }
-                      />
+                    <div className="mt-3">
+                      <p className="text-xs text-gray-600 mb-2">
+                        Your primary business subsector is: <span className="font-semibold">{getSelectedSubsector()}</span>
+                      </p>
+                      <p className="text-xs text-gray-500 mb-3">If you'd like to invest in a different subsector, please specify below.</p>
                     </div>
                   )}
                 </div>
@@ -1562,17 +1412,17 @@ export default function DiasporaForm() {
                         <input
                           type="radio"
                           value={val}
-                          checked={formData.sectionG.willingMentor === val}
+                          checked={formData.sectionH.willingMentor === val}
                           onChange={(e) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, willingMentor: e.target.value },
+                              sectionH: { ...formData.sectionH, willingMentor: e.target.value },
                             })
                           }
                           className="sr-only"
                         />
                         <span
                           className={`w-4 h-4 rounded-full border-2 ${
-                            formData.sectionG.willingMentor === val
+                            formData.sectionH.willingMentor === val
                               ? "border-[#63b849] bg-[#63b849]"
                               : "border-gray-300"
                           }`}
@@ -1582,81 +1432,68 @@ export default function DiasporaForm() {
                     ))}
                   </div>
                 </div>
-                {formData.sectionG.willingMentor === "yes" && (
+                {formData.sectionH.willingMentor === "yes" && (
                   <>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Primary Mentorship Subsector</label>
-                      <select
-                        value={formData.sectionG.mentorSubsector}
-                        onChange={(e) =>
-                          updateFormData({
-                            sectionG: { ...formData.sectionG, mentorSubsector: e.target.value },
-                          })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
-                      >
-                        <option value="">Select subsector</option>
-                        <option value="Crop">Crop</option>
-                        <option value="Livestock">Livestock</option>
-                        <option value="Fish">Fish</option>
-                        <option value="Forestry">Forestry</option>
-                        <option value="Agritech">Agritech</option>
-                      </select>
+                      <p className="text-xs text-gray-600 mb-3">
+                        Your primary business subsector is: <span className="font-semibold">{getSelectedSubsector()}</span>
+                      </p>
+                      <p className="text-xs text-gray-500 mb-3">If you'd like to mentor in a different subsector, please select below.</p>
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 mb-3">Areas of Mentorship Engagement (Select all that apply):</label>
                       <div className="space-y-2">
                         <Checkbox
                           label="Crop production"
-                          checked={formData.sectionG.mentorEngagementCrop}
+                          checked={formData.sectionH.mentorEngagementCrop}
                           onChange={(c) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, mentorEngagementCrop: c },
+                              sectionH: { ...formData.sectionH, mentorEngagementCrop: c },
                             })
                           }
                         />
                         <Checkbox
                           label="Processing"
-                          checked={formData.sectionG.mentorEngagementProcessing}
+                          checked={formData.sectionH.mentorEngagementProcessing}
                           onChange={(c) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, mentorEngagementProcessing: c },
+                              sectionH: { ...formData.sectionH, mentorEngagementProcessing: c },
                             })
                           }
                         />
                         <Checkbox
                           label="Business management"
-                          checked={formData.sectionG.mentorEngagementManagement}
+                          checked={formData.sectionH.mentorEngagementManagement}
                           onChange={(c) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, mentorEngagementManagement: c },
+                              sectionH: { ...formData.sectionH, mentorEngagementManagement: c },
                             })
                           }
                         />
                         <Checkbox
                           label="Market access"
-                          checked={formData.sectionG.mentorEngagementMarket}
+                          checked={formData.sectionH.mentorEngagementMarket}
                           onChange={(c) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, mentorEngagementMarket: c },
+                              sectionH: { ...formData.sectionH, mentorEngagementMarket: c },
                             })
                           }
                         />
                         <Checkbox
                           label="Staff management"
-                          checked={formData.sectionG.mentorEngagementStaff}
+                          checked={formData.sectionH.mentorEngagementStaff}
                           onChange={(c) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, mentorEngagementStaff: c },
+                              sectionH: { ...formData.sectionH, mentorEngagementStaff: c },
                             })
                           }
                         />
                         <Checkbox
                           label="Technology/Innovation"
-                          checked={formData.sectionG.mentorEngagementTech}
+                          checked={formData.sectionH.mentorEngagementTech}
                           onChange={(c) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, mentorEngagementTech: c },
+                              sectionH: { ...formData.sectionH, mentorEngagementTech: c },
                             })
                           }
                         />
@@ -1670,17 +1507,17 @@ export default function DiasporaForm() {
                             <input
                               type="radio"
                               value={val}
-                              checked={formData.sectionG.participatedMentorship === val}
+                              checked={formData.sectionH.participatedMentorship === val}
                               onChange={(e) =>
                                 updateFormData({
-                                  sectionG: { ...formData.sectionG, participatedMentorship: e.target.value },
+                                  sectionH: { ...formData.sectionH, participatedMentorship: e.target.value },
                                 })
                               }
                               className="sr-only"
                             />
                             <span
                               className={`w-4 h-4 rounded-full border-2 ${
-                                formData.sectionG.participatedMentorship === val
+                                formData.sectionH.participatedMentorship === val
                                   ? "border-[#63b849] bg-[#63b849]"
                                   : "border-gray-300"
                               }`}
@@ -1690,16 +1527,16 @@ export default function DiasporaForm() {
                         ))}
                       </div>
                     </div>
-                    {formData.sectionG.participatedMentorship === "yes" && (
+                    {formData.sectionH.participatedMentorship === "yes" && (
                       <div>
                         <label className="block text-xs font-semibold text-gray-700 mb-1">Years of Experience Providing Mentorship</label>
                         <input
                           type="text"
                           placeholder="e.g., 1-2 years, 3-5 years, 5+ years"
-                          value={formData.sectionG.yearsProvidingMentorship}
+                          value={formData.sectionH.yearsProvidingMentorship}
                           onChange={(e) =>
                             updateFormData({
-                              sectionG: { ...formData.sectionG, yearsProvidingMentorship: e.target.value },
+                              sectionH: { ...formData.sectionH, yearsProvidingMentorship: e.target.value },
                             })
                           }
                           className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
@@ -1709,10 +1546,10 @@ export default function DiasporaForm() {
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Engagement Type</label>
                       <select
-                        value={formData.sectionG.mentorshipFrequency}
+                        value={formData.sectionH.mentorshipFrequency}
                         onChange={(e) =>
                           updateFormData({
-                            sectionG: { ...formData.sectionG, mentorshipFrequency: e.target.value },
+                            sectionH: { ...formData.sectionH, mentorshipFrequency: e.target.value },
                           })
                         }
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
@@ -1726,10 +1563,10 @@ export default function DiasporaForm() {
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 mb-1">Hours Available per Month</label>
                       <select
-                        value={formData.sectionG.mentorshipHours}
+                        value={formData.sectionH.mentorshipHours}
                         onChange={(e) =>
                           updateFormData({
-                            sectionG: { ...formData.sectionG, mentorshipHours: e.target.value },
+                            sectionH: { ...formData.sectionH, mentorshipHours: e.target.value },
                           })
                         }
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
@@ -1764,8 +1601,8 @@ export default function DiasporaForm() {
                           return;
                         }
                         updateFormData({
-                          sectionHI: {
-                            ...formData.sectionHI,
+                          sectionI: {
+                            ...formData.sectionI,
                             businessPlanFile: file,
                             businessPlanFileName: file.name,
                           },
@@ -1777,8 +1614,8 @@ export default function DiasporaForm() {
                   {businessPlanError && (
                     <p className="text-xs text-red-600 mt-1">❌ {businessPlanError}</p>
                   )}
-                  {formData.sectionHI.businessPlanFileName && !businessPlanError && (
-                    <p className="text-xs text-gray-600 mt-1">📎 {formData.sectionHI.businessPlanFileName}</p>
+                  {formData.sectionI.businessPlanFileName && !businessPlanError && (
+                    <p className="text-xs text-gray-600 mt-1">📎 {formData.sectionI.businessPlanFileName}</p>
                   )}
                 </div>
                 <div>
@@ -1806,9 +1643,9 @@ export default function DiasporaForm() {
                           });
                         }
                         updateFormData({
-                          sectionHI: {
-                            ...formData.sectionHI,
-                            otherDocuments: [...formData.sectionHI.otherDocuments, ...newDocs],
+                          sectionI: {
+                            ...formData.sectionI,
+                            otherDocuments: [...formData.sectionI.otherDocuments, ...newDocs],
                           },
                         });
                         // Reset input
@@ -1823,18 +1660,18 @@ export default function DiasporaForm() {
                   {!otherDocumentsError && (
                     <p className="text-xs text-gray-500 mt-1">Supported formats: PDF, DOC, DOCX, XLS, XLSX, CSV (max 10MB per file)</p>
                   )}
-                  {formData.sectionHI.otherDocuments.length > 0 && (
+                  {formData.sectionI.otherDocuments.length > 0 && (
                     <div className="mt-2 space-y-1">
-                      {formData.sectionHI.otherDocuments.map((doc, idx) => (
+                      {formData.sectionI.otherDocuments.map((doc, idx) => (
                         <div key={idx} className="flex items-center justify-between bg-gray-50 p-2 rounded">
                           <span className="text-xs text-gray-600">📎 {doc.name}</span>
                           <button
                             type="button"
                             onClick={() => {
                               updateFormData({
-                                sectionHI: {
-                                  ...formData.sectionHI,
-                                  otherDocuments: formData.sectionHI.otherDocuments.filter((_, i) => i !== idx),
+                                sectionI: {
+                                  ...formData.sectionI,
+                                  otherDocuments: formData.sectionI.otherDocuments.filter((_, i) => i !== idx),
                                 },
                               });
                             }}
@@ -1852,10 +1689,10 @@ export default function DiasporaForm() {
                   <input
                     type="url"
                     placeholder="https://example.com"
-                    value={formData.sectionHI.websiteUrl}
+                    value={formData.sectionI.websiteUrl}
                     onChange={(e) =>
                       updateFormData({
-                        sectionHI: { ...formData.sectionHI, websiteUrl: e.target.value },
+                        sectionI: { ...formData.sectionI, websiteUrl: e.target.value },
                       })
                     }
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
@@ -1865,10 +1702,10 @@ export default function DiasporaForm() {
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Useful Links & References</label>
                   <textarea
                     placeholder="Paste any useful links related to your business (one per line)"
-                    value={formData.sectionHI.usefulLinks}
+                    value={formData.sectionI.usefulLinks}
                     onChange={(e) =>
                       updateFormData({
-                        sectionHI: { ...formData.sectionHI, usefulLinks: e.target.value },
+                        sectionI: { ...formData.sectionI, usefulLinks: e.target.value },
                       })
                     }
                     rows={3}
