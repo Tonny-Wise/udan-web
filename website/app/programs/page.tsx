@@ -157,7 +157,7 @@ export default function ProgramsPage() {
 
             <div className="lg:col-span-7 relative rounded-2xl overflow-hidden shadow-2xl aspect-[3/2] bg-gray-50 border border-gray-200/60 order-1 lg:order-2">
               <Image
-                src="https://akcpppgfytrztkpyysvg.supabase.co/storage/v1/object/public/gallery/youthmatchmaking.jpg"
+                src="/programs-page.jpeg"
                 alt="Diaspora Youth Matchmaking Programme"
                 fill
                 priority
