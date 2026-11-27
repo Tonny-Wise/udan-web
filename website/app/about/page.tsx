@@ -132,7 +132,7 @@ export default function AboutPage() {
 
             <div className="lg:col-span-7 relative rounded-2xl overflow-hidden shadow-2xl aspect-[16/10] bg-gray-100 border border-gray-100 order-1 lg:order-2">
               <Image
-                src="https://akcpppgfytrztkpyysvg.supabase.co/storage/v1/object/public/gallery/about-us-hero.jpeg"
+                src="/first-section-about.jpeg"
                 alt="UDAN Agri-food Dialogue"
                 fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
