@@ -1,0 +1,56 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "BLOCKER-001",
+      "severity": "critical",
+      "title": "API route validation checks wrong field name",
+      "description": "API validates sectionA.fullName but form sends sectionA.firstName",
+      "file": "website/app/api/diaspora-application/route.ts",
+      "line": 23,
+      "consequence": "Form submission fails validation - all submissions rejected",
+      "correction": "Change line 23 from: if (!sectionA?.email || !sectionA?.fullName) { to: if (!sectionA?.email || !sectionA?.firstName) {"
+    },
+    {
+      "id": "BLOCKER-002",
+      "severity": "critical",
+      "title": "API does not persist firstName to database",
+      "description": "API attempts to save undefined fullName property instead of firstName",
+      "file": "website/app/api/diaspora-application/route.ts",
+      "line": 35,
+      "consequence": "First name data lost - all submitted forms have NULL first name",
+      "correction": "Change line 35 from: full_name: sectionA.fullName, to: first_name: sectionA.firstName,"
+    },
+    {
+      "id": "BLOCKER-003",
+      "severity": "critical",
+      "title": "API references obsolete diaspora network fields",
+      "description": "API tries to access diasporaNetwork, diasporaNetworkName, agribusinessNetwork, agribusinessNetworkName but form sends diasporaNetworks and agribusinessNetworks",
+      "file": "website/app/api/diaspora-application/route.ts",
+      "lines": [44, 45, 46, 47],
+      "consequence": "Diaspora and agribusiness network data lost - undefined values stored",
+      "correction": "Replace lines 44-47: diaspora_network: sectionA.diasporaNetwork === 'yes', diaspora_network_name: sectionA.diasporaNetworkName || null, agribusiness_network: sectionA.agribusinessNetwork === 'yes', agribusiness_network_name: sectionA.agribusinessNetworkName || null; with: diaspora_networks: sectionA.diasporaNetworks || null, agribusiness_networks: sectionA.agribusinessNetworks || null,"
+    },
+    {
+      "id": "BLOCKER-004",
+      "severity": "critical",
+      "title": "Nine new fields missing from API database insert",
+      "description": "API does not map or save diasporaNumber, cityOfResidence, employeePermanentAge, employeePermanentGender, employeeTemporaryAge, employeeTemporaryGender, enterpriseTypeAnimalHusbandry, participatedMentorship, yearsProvidingMentorship",
+      "file": "website/app/api/diaspora-application/route.ts",
+      "lines": "91-134 (insert block)",
+      "consequence": "Nine requirements (2, 3, 6, 7, 8) produce no persisted data - complete data loss",
+      "correction": "Add after line 44: diaspora_number: sectionA.diasporaNumber || null, city_of_residence: sectionA.cityOfResidence || null, employee_permanent_age: sectionD.employeePermanentAge || null, employee_permanent_gender: sectionD.employeePermanentGender || null, employee_temporary_age: sectionD.employeeTemporaryAge || null, employee_temporary_gender: sectionD.employeeTemporaryGender || null, enterprise_type_animal_husbandry: sectionD.enterpriseTypeAnimalHusbandry, participated_mentorship: sectionG.participatedMentorship || null, years_providing_mentorship: sectionG.yearsProvidingMentorship || null,"
+    },
+    {
+      "id": "BLOCKER-005",
+      "severity": "critical",
+      "title": "API references old mentorship field name",
+      "description": "API uses sectionG.pastMentorship but form sends sectionG.participatedMentorship",
+      "file": "website/app/api/diaspora-application/route.ts",
+      "line": 134,
+      "consequence": "Mentorship participation history not saved - mentorship requirement (8) data lost",
+      "correction": "Change line 134 from: past_mentorship: sectionG.pastMentorship === 'yes', to: participated_mentorship: sectionG.participatedMentorship || null,"
+    }
+  ],
+  "reviewDoc": "/Users/grimian/Documents/GiTHUB/udan-web/.agents/tasks/diaspora-enhancements-review.md"
+}
