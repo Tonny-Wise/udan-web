@@ -9,7 +9,7 @@ interface OtherDocument {
 
 interface UdanFormData {
   sectionA: {
-    fullName: string;
+    firstName: string;
     surname: string;
     dateOfBirth: string;
     gender: string;
@@ -17,12 +17,12 @@ interface UdanFormData {
     email: string;
     phone: string;
     country: string;
+    cityOfResidence: string;
     homeDistrict: string;
+    diasporaNumber: string;
     diasporaAssociation: string;
-    diasporaNetwork: string;
-    diasporaNetworkName: string;
-    agribusinessNetwork: string;
-    agribusinessNetworkName: string;
+    diasporaNetworks: string;
+    agribusinessNetworks: string;
   };
   sectionB: {
     educationLevel: string;
@@ -50,6 +50,7 @@ interface UdanFormData {
     enterpriseTypeFish: boolean;
     enterpriseTypeForestry: boolean;
     enterpriseTypeTech: boolean;
+    enterpriseTypeAnimalHusbandry: boolean;
     enterpriseTypeOther: boolean;
     enterpriseTypeOtherSpecify: string;
     valueChainProduction: boolean;
@@ -69,6 +70,10 @@ interface UdanFormData {
     yearsExperience: string;
     employeesPermanent: string;
     employeesTemporary: string;
+    employeePermanentAge: string;
+    employeePermanentGender: string;
+    employeeTemporaryAge: string;
+    employeeTemporaryGender: string;
   };
   sectionE: {
     businessDescription: string;
@@ -104,7 +109,8 @@ interface UdanFormData {
     mentorEngagementMarket: boolean;
     mentorEngagementStaff: boolean;
     mentorEngagementTech: boolean;
-    pastMentorship: string;
+    participatedMentorship: string;
+    yearsProvidingMentorship: string;
     mentorshipHours: string;
     mentorshipFrequency: string;
   };
@@ -119,7 +125,7 @@ interface UdanFormData {
 
 const initialFormData: UdanFormData = {
   sectionA: {
-    fullName: "",
+    firstName: "",
     surname: "",
     dateOfBirth: "",
     gender: "",
@@ -127,12 +133,12 @@ const initialFormData: UdanFormData = {
     email: "",
     phone: "",
     country: "",
+    cityOfResidence: "",
     homeDistrict: "",
+    diasporaNumber: "",
     diasporaAssociation: "",
-    diasporaNetwork: "",
-    diasporaNetworkName: "",
-    agribusinessNetwork: "",
-    agribusinessNetworkName: "",
+    diasporaNetworks: "",
+    agribusinessNetworks: "",
   },
   sectionB: { educationLevel: "", agricultureTraining: "" },
   sectionC: {
@@ -157,6 +163,7 @@ const initialFormData: UdanFormData = {
     enterpriseTypeFish: false,
     enterpriseTypeForestry: false,
     enterpriseTypeTech: false,
+    enterpriseTypeAnimalHusbandry: false,
     enterpriseTypeOther: false,
     enterpriseTypeOtherSpecify: "",
     valueChainProduction: false,
@@ -176,6 +183,10 @@ const initialFormData: UdanFormData = {
     yearsExperience: "",
     employeesPermanent: "",
     employeesTemporary: "",
+    employeePermanentAge: "",
+    employeePermanentGender: "",
+    employeeTemporaryAge: "",
+    employeeTemporaryGender: "",
   },
   sectionE: {
     businessDescription: "",
@@ -208,7 +219,8 @@ const initialFormData: UdanFormData = {
     mentorEngagementMarket: false,
     mentorEngagementStaff: false,
     mentorEngagementTech: false,
-    pastMentorship: "",
+    participatedMentorship: "",
+    yearsProvidingMentorship: "",
     mentorshipHours: "",
     mentorshipFrequency: "",
   },
@@ -286,7 +298,7 @@ export default function DiasporaForm() {
     switch (step) {
       case 0:
         return !!(
-          formData.sectionA.fullName &&
+          formData.sectionA.firstName &&
           formData.sectionA.surname &&
           formData.sectionA.email &&
           formData.sectionA.phone &&
@@ -518,13 +530,13 @@ export default function DiasporaForm() {
               <div className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name *</label>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">First Name *</label>
                     <input
                       type="text"
                       required
-                      placeholder="Enter your full name"
-                      value={formData.sectionA.fullName}
-                      onChange={(e) => updateFormData({ sectionA: { ...formData.sectionA, fullName: e.target.value } })}
+                      placeholder="Enter your first name"
+                      value={formData.sectionA.firstName}
+                      onChange={(e) => updateFormData({ sectionA: { ...formData.sectionA, firstName: e.target.value } })}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                     />
                   </div>
@@ -619,6 +631,33 @@ export default function DiasporaForm() {
                     />
                   </div>
                   <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">City of Residence</label>
+                    <input
+                      type="text"
+                      placeholder="Enter your city"
+                      value={formData.sectionA.cityOfResidence}
+                      onChange={(e) =>
+                        updateFormData({ sectionA: { ...formData.sectionA, cityOfResidence: e.target.value } })
+                      }
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-700 mb-1">Diaspora Number</label>
+                    <input
+                      type="text"
+                      placeholder="Enter your diaspora number"
+                      value={formData.sectionA.diasporaNumber}
+                      onChange={(e) =>
+                        updateFormData({ sectionA: { ...formData.sectionA, diasporaNumber: e.target.value } })
+                      }
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                    />
+                  </div>
+                  <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">Home District in Uganda</label>
                     <input
                       type="text"
@@ -643,91 +682,33 @@ export default function DiasporaForm() {
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                   />
                 </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <label className="block text-xs font-semibold text-gray-700 mb-3">
-                    Are you part of a diaspora network?
-                  </label>
-                  <div className="flex gap-4">
-                    {["yes", "no"].map((val) => (
-                      <label key={val} className="flex items-center gap-2">
-                        <input
-                          type="radio"
-                          value={val}
-                          checked={formData.sectionA.diasporaNetwork === val}
-                          onChange={(e) =>
-                            updateFormData({
-                              sectionA: { ...formData.sectionA, diasporaNetwork: e.target.value },
-                            })
-                          }
-                          className="sr-only"
-                        />
-                        <span
-                          className={`w-4 h-4 rounded-full border-2 ${
-                            formData.sectionA.diasporaNetwork === val
-                              ? "border-[#63b849] bg-[#63b849]"
-                              : "border-gray-300"
-                          }`}
-                        />
-                        <span className="text-xs text-[#1b2238]">{val === "yes" ? "Yes" : "No"}</span>
-                      </label>
-                    ))}
-                  </div>
-                  {formData.sectionA.diasporaNetwork === "yes" && (
-                    <input
-                      type="text"
-                      placeholder="Enter network name"
-                      value={formData.sectionA.diasporaNetworkName}
-                      onChange={(e) =>
-                        updateFormData({
-                          sectionA: { ...formData.sectionA, diasporaNetworkName: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none mt-2"
-                    />
-                  )}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Diaspora Networks</label>
+                  <textarea
+                    placeholder="List any diaspora networks or associations you are part of"
+                    value={formData.sectionA.diasporaNetworks}
+                    onChange={(e) =>
+                      updateFormData({
+                        sectionA: { ...formData.sectionA, diasporaNetworks: e.target.value },
+                      })
+                    }
+                    rows={2}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                  />
                 </div>
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <label className="block text-xs font-semibold text-gray-700 mb-3">
-                    Are you part of an agribusiness network?
-                  </label>
-                  <div className="flex gap-4">
-                    {["yes", "no"].map((val) => (
-                      <label key={val} className="flex items-center gap-2">
-                        <input
-                          type="radio"
-                          value={val}
-                          checked={formData.sectionA.agribusinessNetwork === val}
-                          onChange={(e) =>
-                            updateFormData({
-                              sectionA: { ...formData.sectionA, agribusinessNetwork: e.target.value },
-                            })
-                          }
-                          className="sr-only"
-                        />
-                        <span
-                          className={`w-4 h-4 rounded-full border-2 ${
-                            formData.sectionA.agribusinessNetwork === val
-                              ? "border-[#63b849] bg-[#63b849]"
-                              : "border-gray-300"
-                          }`}
-                        />
-                        <span className="text-xs text-[#1b2238]">{val === "yes" ? "Yes" : "No"}</span>
-                      </label>
-                    ))}
-                  </div>
-                  {formData.sectionA.agribusinessNetwork === "yes" && (
-                    <input
-                      type="text"
-                      placeholder="Enter network name"
-                      value={formData.sectionA.agribusinessNetworkName}
-                      onChange={(e) =>
-                        updateFormData({
-                          sectionA: { ...formData.sectionA, agribusinessNetworkName: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none mt-2"
-                    />
-                  )}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Agribusiness Networks</label>
+                  <textarea
+                    placeholder="List any agribusiness networks or associations you are part of"
+                    value={formData.sectionA.agribusinessNetworks}
+                    onChange={(e) =>
+                      updateFormData({
+                        sectionA: { ...formData.sectionA, agribusinessNetworks: e.target.value },
+                      })
+                    }
+                    rows={2}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                  />
                 </div>
               </div>
             )}
@@ -972,6 +953,13 @@ export default function DiasporaForm() {
                           }
                         />
                         <Checkbox
+                          label="Animal Husbandry and Animal Nutrition"
+                          checked={formData.sectionD.enterpriseTypeAnimalHusbandry}
+                          onChange={(c) =>
+                            updateFormData({ sectionD: { ...formData.sectionD, enterpriseTypeAnimalHusbandry: c } })
+                          }
+                        />
+                        <Checkbox
                           label="Fish farming"
                           checked={formData.sectionD.enterpriseTypeFish}
                           onChange={(c) =>
@@ -1170,6 +1158,54 @@ export default function DiasporaForm() {
                         onChange={(e) =>
                           updateFormData({
                             sectionD: { ...formData.sectionD, employeesTemporary: e.target.value },
+                          })
+                        }
+                        className="px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        placeholder="Permanent - Age range"
+                        value={formData.sectionD.employeePermanentAge}
+                        onChange={(e) =>
+                          updateFormData({
+                            sectionD: { ...formData.sectionD, employeePermanentAge: e.target.value },
+                          })
+                        }
+                        className="px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Permanent - Gender breakdown"
+                        value={formData.sectionD.employeePermanentGender}
+                        onChange={(e) =>
+                          updateFormData({
+                            sectionD: { ...formData.sectionD, employeePermanentGender: e.target.value },
+                          })
+                        }
+                        className="px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <input
+                        type="text"
+                        placeholder="Temporary - Age range"
+                        value={formData.sectionD.employeeTemporaryAge}
+                        onChange={(e) =>
+                          updateFormData({
+                            sectionD: { ...formData.sectionD, employeeTemporaryAge: e.target.value },
+                          })
+                        }
+                        className="px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Temporary - Gender breakdown"
+                        value={formData.sectionD.employeeTemporaryGender}
+                        onChange={(e) =>
+                          updateFormData({
+                            sectionD: { ...formData.sectionD, employeeTemporaryGender: e.target.value },
                           })
                         }
                         className="px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
@@ -1627,24 +1663,24 @@ export default function DiasporaForm() {
                       </div>
                     </div>
                     <div className="bg-gray-50 p-4 rounded-lg">
-                      <label className="block text-xs font-semibold text-gray-700 mb-3">Do you have experience with past mentorship?</label>
+                      <label className="block text-xs font-semibold text-gray-700 mb-3">Have you participated in a mentorship program?</label>
                       <div className="flex gap-4">
                         {["yes", "no"].map((val) => (
                           <label key={val} className="flex items-center gap-2">
                             <input
                               type="radio"
                               value={val}
-                              checked={formData.sectionG.pastMentorship === val}
+                              checked={formData.sectionG.participatedMentorship === val}
                               onChange={(e) =>
                                 updateFormData({
-                                  sectionG: { ...formData.sectionG, pastMentorship: e.target.value },
+                                  sectionG: { ...formData.sectionG, participatedMentorship: e.target.value },
                                 })
                               }
                               className="sr-only"
                             />
                             <span
                               className={`w-4 h-4 rounded-full border-2 ${
-                                formData.sectionG.pastMentorship === val
+                                formData.sectionG.participatedMentorship === val
                                   ? "border-[#63b849] bg-[#63b849]"
                                   : "border-gray-300"
                               }`}
@@ -1654,6 +1690,22 @@ export default function DiasporaForm() {
                         ))}
                       </div>
                     </div>
+                    {formData.sectionG.participatedMentorship === "yes" && (
+                      <div>
+                        <label className="block text-xs font-semibold text-gray-700 mb-1">Years of Experience Providing Mentorship</label>
+                        <input
+                          type="text"
+                          placeholder="e.g., 1-2 years, 3-5 years, 5+ years"
+                          value={formData.sectionG.yearsProvidingMentorship}
+                          onChange={(e) =>
+                            updateFormData({
+                              sectionG: { ...formData.sectionG, yearsProvidingMentorship: e.target.value },
+                            })
+                          }
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                        />
+                      </div>
+                    )}
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Engagement Type</label>
                       <select

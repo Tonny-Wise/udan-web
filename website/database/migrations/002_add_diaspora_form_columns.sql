@@ -4,12 +4,12 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS surname VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS date_of_birth DATE;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS gender VARCHAR(50);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS address TEXT;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS city_of_residence VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS home_district VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS diaspora_number VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS diaspora_association VARCHAR(255);
-ALTER TABLE members ADD COLUMN IF NOT EXISTS diaspora_network BOOLEAN DEFAULT false;
-ALTER TABLE members ADD COLUMN IF NOT EXISTS diaspora_network_name VARCHAR(255);
-ALTER TABLE members ADD COLUMN IF NOT EXISTS agribusiness_network BOOLEAN DEFAULT false;
-ALTER TABLE members ADD COLUMN IF NOT EXISTS agribusiness_network_name VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS diaspora_networks TEXT;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS agribusiness_networks TEXT;
 
 -- Section B: Education and Training
 ALTER TABLE members ADD COLUMN IF NOT EXISTS education_level VARCHAR(255);
@@ -34,6 +34,7 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS business_registration VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS business_location_type VARCHAR(50);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS enterprise_type_crop BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS enterprise_type_livestock BOOLEAN DEFAULT false;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS enterprise_type_animal_husbandry BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS enterprise_type_fish BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS enterprise_type_forestry BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS enterprise_type_tech BOOLEAN DEFAULT false;
@@ -56,6 +57,10 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS role_other_specify VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS years_experience VARCHAR(50);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS employees_permanent INTEGER;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS employees_temporary INTEGER;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS employee_permanent_age VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS employee_permanent_gender VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS employee_temporary_age VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS employee_temporary_gender VARCHAR(255);
 
 -- Section E: Business and Operating Model
 ALTER TABLE members ADD COLUMN IF NOT EXISTS business_description TEXT;
@@ -91,7 +96,8 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_management BOOLEA
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_market BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_staff BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_tech BOOLEAN DEFAULT false;
-ALTER TABLE members ADD COLUMN IF NOT EXISTS past_mentorship BOOLEAN DEFAULT false;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS participated_mentorship VARCHAR(50);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS years_providing_mentorship VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentorship_hours VARCHAR(50);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentorship_frequency VARCHAR(50);
 
