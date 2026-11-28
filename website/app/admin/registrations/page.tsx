@@ -458,11 +458,10 @@ function DetailsModal({ registration, onClose }: { registration: Registration; o
                   {renderField("Address", registration.address)}
                   {renderField("Country", registration.country)}
                   {renderField("Home District", registration.home_district)}
-                  {renderField("Diaspora Association", registration.diaspora_association)}
-                  {renderField("In Diaspora Network", registration.diaspora_network)}
-                  {renderField("Diaspora Network Name", registration.diaspora_network_name)}
-                  {renderField("In Agribusiness Network", registration.agribusiness_network)}
-                  {renderField("Agribusiness Network Name", registration.agribusiness_network_name)}
+                  {renderField("Diaspora Number", registration.diaspora_number)}
+                  {renderField("City of Residence", registration.city_of_residence)}
+                  {renderField("Diaspora Networks", registration.diaspora_networks)}
+                  {renderField("Agribusiness Networks", registration.agribusiness_networks)}
                 </div>
               </div>
             )}
@@ -488,15 +487,21 @@ function DetailsModal({ registration, onClose }: { registration: Registration; o
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {renderField("Crop Production", registration.expertise_crop)}
+                  {registration.expertise_crop && renderField("Crop Commodity", registration.crop_commodity)}
                   {renderField("Livestock", registration.expertise_livestock)}
+                  {registration.expertise_livestock && renderField("Livestock Type", registration.livestock_type)}
                   {renderField("Aquaculture", registration.expertise_aquaculture)}
+                  {registration.expertise_aquaculture && renderField("Aquaculture Type", registration.aquaculture_type)}
                   {renderField("Horticulture", registration.expertise_horticulture)}
+                  {registration.expertise_horticulture && renderField("Horticulture Type", registration.horticulture_type)}
                   {renderField("Forestry", registration.expertise_forestry)}
+                  {registration.expertise_forestry && renderField("Forestry Type", registration.forestry_type)}
                   {renderField("Services", registration.expertise_services)}
-                  {renderField("Services Specify", registration.expertise_services_specify)}
+                  {registration.expertise_services && renderField("Service Type", registration.service_type)}
+                  {renderField("Technology", registration.expertise_tech)}
+                  {registration.expertise_tech && renderField("Tech Type", registration.tech_type)}
                   {renderField("Other", registration.expertise_other)}
                   {renderField("Other Specify", registration.expertise_other_specify)}
-                  {renderField("Crop Commodity", registration.crop_commodity)}
                 </div>
               </div>
             )}
@@ -624,14 +629,17 @@ function DetailsModal({ registration, onClose }: { registration: Registration; o
                   H. Mentorship
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {renderField("Willing to Mentor", registration.willing_mentor)}
+                  {renderField("Mentor Subsector", registration.mentor_subsector)}
                   {renderField("Mentor - Crop Production", registration.mentor_engagement_crop)}
                   {renderField("Mentor - Processing", registration.mentor_engagement_processing)}
-                  {renderField("Mentor - Management", registration.mentor_engagement_management)}
-                  {renderField("Mentor - Market", registration.mentor_engagement_market)}
-                  {renderField("Mentor - Staff", registration.mentor_engagement_staff)}
+                  {renderField("Mentor - Business Management", registration.mentor_engagement_management)}
+                  {renderField("Mentor - Market Access", registration.mentor_engagement_market)}
+                  {renderField("Mentor - Staff Management", registration.mentor_engagement_staff)}
                   {renderField("Mentor - Technology", registration.mentor_engagement_tech)}
-                  {renderField("Past Mentorship", registration.past_mentorship)}
-                  {renderField("Mentorship Hours", registration.mentorship_hours)}
+                  {renderField("Past Mentorship", registration.participated_mentorship)}
+                  {renderField("Years Providing Mentorship", registration.years_providing_mentorship)}
+                  {renderField("Mentorship Hours per Month", registration.mentorship_hours)}
                   {renderField("Mentorship Frequency", registration.mentorship_frequency)}
                 </div>
               </div>
