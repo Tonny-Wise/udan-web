@@ -26,6 +26,10 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS expertise_services_specify VARCHAR(
 ALTER TABLE members ADD COLUMN IF NOT EXISTS expertise_other BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS expertise_other_specify VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS crop_commodity VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS livestock_type VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS fish_type VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS forestry_type VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS tech_type VARCHAR(255);
 
 -- Section D: Business Description
 ALTER TABLE members ADD COLUMN IF NOT EXISTS has_business BOOLEAN DEFAULT false;

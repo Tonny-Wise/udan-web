@@ -38,6 +38,10 @@ interface UdanFormData {
     subsectorOther: boolean;
     subsectorOtherSpecify: string;
     cropCommodity: string;
+    livestockType: string;
+    fishType: string;
+    forestryType: string;
+    techType: string;
   };
   sectionD: {
     hasBusiness: string;
@@ -137,6 +141,10 @@ const initialFormData: UdanFormData = {
     subsectorOther: false,
     subsectorOtherSpecify: "",
     cropCommodity: "",
+    livestockType: "",
+    fishType: "",
+    forestryType: "",
+    techType: "",
   },
   sectionD: {
     hasBusiness: "",
@@ -759,6 +767,20 @@ export default function DiasporaForm() {
                       updateFormData({ sectionC: { ...formData.sectionC, subsectorLivestock: checked } })
                     }
                   />
+                  {formData.sectionC.subsectorLivestock && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Livestock Type</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Dairy cattle, Poultry, Goats"
+                        value={formData.sectionC.livestockType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, livestockType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
                   <Checkbox
                     label="Fish farming"
                     checked={formData.sectionC.subsectorFish}
@@ -766,6 +788,20 @@ export default function DiasporaForm() {
                       updateFormData({ sectionC: { ...formData.sectionC, subsectorFish: checked } })
                     }
                   />
+                  {formData.sectionC.subsectorFish && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Fish Type</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Tilapia, Catfish, Trout"
+                        value={formData.sectionC.fishType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, fishType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
                   <Checkbox
                     label="Forestry, agro-forestry"
                     checked={formData.sectionC.subsectorForestry}
@@ -773,6 +809,20 @@ export default function DiasporaForm() {
                       updateFormData({ sectionC: { ...formData.sectionC, subsectorForestry: checked } })
                     }
                   />
+                  {formData.sectionC.subsectorForestry && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Forestry Type</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Timber, Fruit trees, Agroforestry"
+                        value={formData.sectionC.forestryType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, forestryType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
                   <Checkbox
                     label="Crop, animal and fish technologies"
                     checked={formData.sectionC.subsectorTech}
@@ -780,6 +830,20 @@ export default function DiasporaForm() {
                       updateFormData({ sectionC: { ...formData.sectionC, subsectorTech: checked } })
                     }
                   />
+                  {formData.sectionC.subsectorTech && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Technology Focus</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Solar irrigation, Drones, Soil sensors"
+                        value={formData.sectionC.techType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, techType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
                   <Checkbox
                     label="Other"
                     checked={formData.sectionC.subsectorOther}

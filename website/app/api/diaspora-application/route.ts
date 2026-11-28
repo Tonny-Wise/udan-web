@@ -60,6 +60,10 @@ export async function POST(req: NextRequest) {
       expertise_other: sectionC.expertiseOther,
       expertise_other_specify: sectionC.expertiseOtherSpecify || null,
       crop_commodity: sectionC.cropCommodity || null,
+      livestock_type: sectionC.livestockType || null,
+      fish_type: sectionC.fishType || null,
+      forestry_type: sectionC.forestryType || null,
+      tech_type: sectionC.techType || null,
       // Section D
       has_business: sectionD.hasBusiness === "yes",
       business_name: sectionD.businessName || null,
