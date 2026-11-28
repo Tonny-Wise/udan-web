@@ -34,7 +34,6 @@ interface UdanFormData {
     subsectorLivestock: boolean;
     subsectorAquaculture: boolean;
     subsectorHorticulture: boolean;
-    subsectorFish: boolean;
     subsectorForestry: boolean;
     subsectorServices: boolean;
     subsectorTech: boolean;
@@ -44,7 +43,6 @@ interface UdanFormData {
     livestockType: string;
     aquacultureType: string;
     horticultureType: string;
-    fishType: string;
     forestryType: string;
     serviceType: string;
     techType: string;
@@ -145,7 +143,6 @@ const initialFormData: UdanFormData = {
     subsectorLivestock: false,
     subsectorAquaculture: false,
     subsectorHorticulture: false,
-    subsectorFish: false,
     subsectorForestry: false,
     subsectorServices: false,
     subsectorTech: false,
@@ -155,7 +152,6 @@ const initialFormData: UdanFormData = {
     livestockType: "",
     aquacultureType: "",
     horticultureType: "",
-    fishType: "",
     forestryType: "",
     serviceType: "",
     techType: "",
@@ -307,7 +303,6 @@ export default function DiasporaForm() {
           formData.sectionC.subsectorLivestock ||
           formData.sectionC.subsectorAquaculture ||
           formData.sectionC.subsectorHorticulture ||
-          formData.sectionC.subsectorFish ||
           formData.sectionC.subsectorForestry ||
           formData.sectionC.subsectorServices ||
           formData.sectionC.subsectorTech ||
@@ -455,7 +450,6 @@ export default function DiasporaForm() {
     if (formData.sectionC.subsectorLivestock) return "Animal husbandry and animal nutrition";
     if (formData.sectionC.subsectorAquaculture) return "Aquaculture";
     if (formData.sectionC.subsectorHorticulture) return "Horticulture";
-    if (formData.sectionC.subsectorFish) return "Fish farming";
     if (formData.sectionC.subsectorForestry) return "Forestry, agro-forestry";
     if (formData.sectionC.subsectorServices) return "Services";
     if (formData.sectionC.subsectorTech) return "Crop, animal and fish technologies";
@@ -840,27 +834,6 @@ export default function DiasporaForm() {
                         value={formData.sectionC.horticultureType}
                         onChange={(e) =>
                           updateFormData({ sectionC: { ...formData.sectionC, horticultureType: e.target.value } })
-                        }
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
-                      />
-                    </div>
-                  )}
-                  <Checkbox
-                    label="Fish farming"
-                    checked={formData.sectionC.subsectorFish}
-                    onChange={(checked) =>
-                      updateFormData({ sectionC: { ...formData.sectionC, subsectorFish: checked } })
-                    }
-                  />
-                  {formData.sectionC.subsectorFish && (
-                    <div className="ml-6">
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Fish Type</label>
-                      <input
-                        type="text"
-                        placeholder="e.g., Tilapia, Catfish, Trout"
-                        value={formData.sectionC.fishType}
-                        onChange={(e) =>
-                          updateFormData({ sectionC: { ...formData.sectionC, fishType: e.target.value } })
                         }
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                       />
@@ -1633,7 +1606,7 @@ export default function DiasporaForm() {
                           }
                         />
                         <Checkbox
-                          label="Market access"
+                          label="Access to market"
                           checked={formData.sectionH.mentorEngagementMarket}
                           onChange={(c) =>
                             updateFormData({
@@ -1651,7 +1624,7 @@ export default function DiasporaForm() {
                           }
                         />
                         <Checkbox
-                          label="Technology/Innovation"
+                          label="Agribusiness technology"
                           checked={formData.sectionH.mentorEngagementTech}
                           onChange={(c) =>
                             updateFormData({

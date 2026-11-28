@@ -1,0 +1,27 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "file": "website/components/DiasporaForm.tsx",
+      "line": 889,
+      "issue": "Expertise section contains 9 options instead of 8. The reference form specifies 8 expertise areas: Crop production, Livestock, Aquaculture, Horticulture, Forestry, Services, Tech, Other. Currently, 'Fish farming' appears as a separate option between Horticulture (line 829) and Forestry (line 859), violating the requirement for exactly 8 expertise options ordered as: Crop, Livestock, Aquaculture, Horticulture, Forestry, Services, Tech, Other.",
+      "consequence": "Form renders an extra subsector option that shouldn't exist per requirements. Users will see 9 expertise checkboxes instead of 8.",
+      "correction": "Remove the Fish farming checkbox and its conditional horticultureType input field (lines 889-910). The aquaculture_type field should capture fish-related expertise under Aquaculture, not as a separate subsector."
+    },
+    {
+      "file": "website/components/DiasporaForm.tsx",
+      "line": 1637,
+      "issue": "Mentorship engagement area label is 'Market access' but reference form specifies 'Access to market'. Exact label matching is required per the reference form provided in the task.",
+      "consequence": "Mentor engagement form text does not match the approved reference form specification, creating inconsistency with requirements.",
+      "correction": "Change label from 'Market access' to 'Access to market' on line 1637."
+    },
+    {
+      "file": "website/components/DiasporaForm.tsx",
+      "line": 1650,
+      "issue": "Mentorship engagement area label is 'Technology/Innovation' but reference form specifies 'Agribusiness technology'. Labels must match the approved reference exactly.",
+      "consequence": "Mentor engagement form text does not match the approved reference form specification, creating inconsistency with requirements.",
+      "correction": "Change label from 'Technology/Innovation' to 'Agribusiness technology' on line 1650."
+    }
+  ],
+  "reviewDoc": "/Users/grimian/Documents/GiTHUB/udan-web/.agents/tasks/diaspora-expertise/review.md"
+}

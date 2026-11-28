@@ -64,7 +64,6 @@ export async function POST(req: NextRequest) {
       livestock_type: sectionC.livestockType || null,
       aquaculture_type: sectionC.aquacultureType || null,
       horticulture_type: sectionC.horticultureType || null,
-      fish_type: sectionC.fishType || null,
       forestry_type: sectionC.forestryType || null,
       service_type: sectionC.serviceType || null,
       tech_type: sectionC.techType || null,
