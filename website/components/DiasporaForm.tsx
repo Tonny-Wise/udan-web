@@ -305,18 +305,31 @@ export default function DiasporaForm() {
     }
   };
 
-  const handlePrevious = () => {
-    if (currentStep > 0) setCurrentStep(currentStep - 1);
-  };
-
   const handleNext = () => {
     if (validateSection(currentStep)) {
-      if (currentStep < steps.length - 1) {
-        setCurrentStep(currentStep + 1);
+      // Skip Strategy & Plans step (index 4) if user has no business
+      let nextStep = currentStep + 1;
+      if (currentStep === 3 && formData.sectionD.hasBusiness === "no") {
+        nextStep = 5; // Skip to Interests (step 5)
+      }
+      
+      if (nextStep < steps.length) {
+        setCurrentStep(nextStep);
         setSubmitMessage("");
       }
     } else {
       setSubmitMessage("Please complete all required fields (*) in this section");
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentStep > 0) {
+      let prevStep = currentStep - 1;
+      // Skip Strategy & Plans step (index 4) if user has no business
+      if (prevStep === 4 && formData.sectionD.hasBusiness === "no") {
+        prevStep = 3;
+      }
+      setCurrentStep(prevStep);
     }
   };
 
