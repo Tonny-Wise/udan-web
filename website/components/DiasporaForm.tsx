@@ -102,7 +102,6 @@ interface UdanFormData {
     mentorshipFrequency: string;
   };
   sectionI: {
-    businessPlanFile: File | null;
     businessPlanFileName: string;
     otherDocuments: OtherDocument[];
     usefulLinks: string;
@@ -199,7 +198,6 @@ const initialFormData: UdanFormData = {
     mentorshipFrequency: "",
   },
   sectionI: {
-    businessPlanFile: null,
     businessPlanFileName: "",
     otherDocuments: [],
     usefulLinks: "",
@@ -363,15 +361,6 @@ export default function DiasporaForm() {
     }
   };
 
-  const validateBusinessPlanFile = (file: File): string => {
-    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      return "Invalid file type. Allowed: PDF, DOC, DOCX";
-    }
-    if (file.size > MAX_FILE_SIZE) {
-      return `File size exceeds 10MB limit (${(file.size / 1024 / 1024).toFixed(2)}MB)`;
-    }
-    return "";
-  };
 
   const validateOtherDocumentsFile = (file: File): string => {
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
@@ -396,15 +385,6 @@ export default function DiasporaForm() {
     try {
       let businessPlanUrl = "";
       const otherDocumentsUrls: string[] = [];
-
-      if (formData.sectionI.businessPlanFile) {
-        const uploadRes = await uploadFile(
-          formData.sectionI.businessPlanFile,
-          "business_plan",
-          formData.sectionA.email
-        );
-        if (uploadRes) businessPlanUrl = uploadRes;
-      }
 
       // Upload all other documents
       for (const doc of formData.sectionI.otherDocuments) {
@@ -1598,39 +1578,6 @@ export default function DiasporaForm() {
 
             {currentStep === 8 && (
               <div className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">Business Plan (PDF/Word)</label>
-                  <input
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      setBusinessPlanError("");
-                      if (file) {
-                        const error = validateBusinessPlanFile(file);
-                        if (error) {
-                          setBusinessPlanError(error);
-                          e.target.value = "";
-                          return;
-                        }
-                        updateFormData({
-                          sectionI: {
-                            ...formData.sectionI,
-                            businessPlanFile: file,
-                            businessPlanFileName: file.name,
-                          },
-                        });
-                      }
-                    }}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
-                  />
-                  {businessPlanError && (
-                    <p className="text-xs text-red-600 mt-1">❌ {businessPlanError}</p>
-                  )}
-                  {formData.sectionI.businessPlanFileName && !businessPlanError && (
-                    <p className="text-xs text-gray-600 mt-1">📎 {formData.sectionI.businessPlanFileName}</p>
-                  )}
-                </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">Other Supporting Documents (Multiple files allowed)</label>
                   <input
