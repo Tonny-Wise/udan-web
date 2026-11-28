@@ -27,8 +27,11 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS expertise_other BOOLEAN DEFAULT fal
 ALTER TABLE members ADD COLUMN IF NOT EXISTS expertise_other_specify VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS crop_commodity VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS livestock_type VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS aquaculture_type VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS horticulture_type VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS fish_type VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS forestry_type VARCHAR(255);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS service_type VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS tech_type VARCHAR(255);
 
 -- Section D: Business Description
@@ -100,6 +103,7 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_management BOOLEA
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_market BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_staff BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_tech BOOLEAN DEFAULT false;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS mentor_engagement_other BOOLEAN DEFAULT false;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS participated_mentorship VARCHAR(50);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS years_providing_mentorship VARCHAR(255);
 ALTER TABLE members ADD COLUMN IF NOT EXISTS mentorship_hours VARCHAR(50);

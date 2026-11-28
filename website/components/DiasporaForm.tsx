@@ -32,15 +32,21 @@ interface UdanFormData {
     primarySubsector: string;
     subsectorCrop: boolean;
     subsectorLivestock: boolean;
+    subsectorAquaculture: boolean;
+    subsectorHorticulture: boolean;
     subsectorFish: boolean;
     subsectorForestry: boolean;
+    subsectorServices: boolean;
     subsectorTech: boolean;
     subsectorOther: boolean;
     subsectorOtherSpecify: string;
     cropCommodity: string;
     livestockType: string;
+    aquacultureType: string;
+    horticultureType: string;
     fishType: string;
     forestryType: string;
+    serviceType: string;
     techType: string;
   };
   sectionD: {
@@ -94,12 +100,14 @@ interface UdanFormData {
   };
   sectionH: {
     willingMentor: string;
+    mentorSubsector: string;
     mentorEngagementCrop: boolean;
     mentorEngagementProcessing: boolean;
     mentorEngagementManagement: boolean;
     mentorEngagementMarket: boolean;
     mentorEngagementStaff: boolean;
     mentorEngagementTech: boolean;
+    mentorEngagementOther: boolean;
     participatedMentorship: string;
     yearsProvidingMentorship: string;
     mentorshipHours: string;
@@ -135,15 +143,21 @@ const initialFormData: UdanFormData = {
     primarySubsector: "",
     subsectorCrop: false,
     subsectorLivestock: false,
+    subsectorAquaculture: false,
+    subsectorHorticulture: false,
     subsectorFish: false,
     subsectorForestry: false,
+    subsectorServices: false,
     subsectorTech: false,
     subsectorOther: false,
     subsectorOtherSpecify: "",
     cropCommodity: "",
     livestockType: "",
+    aquacultureType: "",
+    horticultureType: "",
     fishType: "",
     forestryType: "",
+    serviceType: "",
     techType: "",
   },
   sectionD: {
@@ -194,12 +208,14 @@ const initialFormData: UdanFormData = {
   },
   sectionH: {
     willingMentor: "",
+    mentorSubsector: "",
     mentorEngagementCrop: false,
     mentorEngagementProcessing: false,
     mentorEngagementManagement: false,
     mentorEngagementMarket: false,
     mentorEngagementStaff: false,
     mentorEngagementTech: false,
+    mentorEngagementOther: false,
     participatedMentorship: "",
     yearsProvidingMentorship: "",
     mentorshipHours: "",
@@ -289,8 +305,11 @@ export default function DiasporaForm() {
         const hasSubsector =
           formData.sectionC.subsectorCrop ||
           formData.sectionC.subsectorLivestock ||
+          formData.sectionC.subsectorAquaculture ||
+          formData.sectionC.subsectorHorticulture ||
           formData.sectionC.subsectorFish ||
           formData.sectionC.subsectorForestry ||
+          formData.sectionC.subsectorServices ||
           formData.sectionC.subsectorTech ||
           formData.sectionC.subsectorOther;
         return hasSubsector;
@@ -434,8 +453,11 @@ export default function DiasporaForm() {
   const getSelectedSubsector = (): string => {
     if (formData.sectionC.subsectorCrop) return "Crop production";
     if (formData.sectionC.subsectorLivestock) return "Animal husbandry and animal nutrition";
+    if (formData.sectionC.subsectorAquaculture) return "Aquaculture";
+    if (formData.sectionC.subsectorHorticulture) return "Horticulture";
     if (formData.sectionC.subsectorFish) return "Fish farming";
     if (formData.sectionC.subsectorForestry) return "Forestry, agro-forestry";
+    if (formData.sectionC.subsectorServices) return "Services";
     if (formData.sectionC.subsectorTech) return "Crop, animal and fish technologies";
     if (formData.sectionC.subsectorOther) return formData.sectionC.subsectorOtherSpecify || "Other";
     return "Not specified";
@@ -782,6 +804,48 @@ export default function DiasporaForm() {
                     </div>
                   )}
                   <Checkbox
+                    label="Aquaculture"
+                    checked={formData.sectionC.subsectorAquaculture}
+                    onChange={(checked) =>
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorAquaculture: checked } })
+                    }
+                  />
+                  {formData.sectionC.subsectorAquaculture && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Aquaculture Type</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Fish ponds, Hatchery, Water farming"
+                        value={formData.sectionC.aquacultureType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, aquacultureType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
+                  <Checkbox
+                    label="Horticulture"
+                    checked={formData.sectionC.subsectorHorticulture}
+                    onChange={(checked) =>
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorHorticulture: checked } })
+                    }
+                  />
+                  {formData.sectionC.subsectorHorticulture && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Horticulture Type</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Fruits, Vegetables, Flowers"
+                        value={formData.sectionC.horticultureType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, horticultureType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
+                  <Checkbox
                     label="Fish farming"
                     checked={formData.sectionC.subsectorFish}
                     onChange={(checked) =>
@@ -818,6 +882,27 @@ export default function DiasporaForm() {
                         value={formData.sectionC.forestryType}
                         onChange={(e) =>
                           updateFormData({ sectionC: { ...formData.sectionC, forestryType: e.target.value } })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      />
+                    </div>
+                  )}
+                  <Checkbox
+                    label="Services (please specify)"
+                    checked={formData.sectionC.subsectorServices}
+                    onChange={(checked) =>
+                      updateFormData({ sectionC: { ...formData.sectionC, subsectorServices: checked } })
+                    }
+                  />
+                  {formData.sectionC.subsectorServices && (
+                    <div className="ml-6">
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Specify Service Type</label>
+                      <input
+                        type="text"
+                        placeholder="e.g., Consulting, Transportation, Equipment rental"
+                        value={formData.sectionC.serviceType}
+                        onChange={(e) =>
+                          updateFormData({ sectionC: { ...formData.sectionC, serviceType: e.target.value } })
                         }
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
                       />
@@ -1496,6 +1581,26 @@ export default function DiasporaForm() {
                         Your primary business subsector is: <span className="font-semibold">{getSelectedSubsector()}</span>
                       </p>
                       <p className="text-xs text-gray-500 mb-3">If you'd like to mentor in a different subsector, please select below.</p>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">Preferred Mentorship Subsector (Optional)</label>
+                      <select
+                        value={formData.sectionH.mentorSubsector}
+                        onChange={(e) =>
+                          updateFormData({
+                            sectionH: { ...formData.sectionH, mentorSubsector: e.target.value },
+                          })
+                        }
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:border-[#63b849] outline-none"
+                      >
+                        <option value="">Select subsector (or leave blank to use primary)</option>
+                        <option value="Crop production">Crop production</option>
+                        <option value="Animal husbandry">Animal husbandry and animal nutrition</option>
+                        <option value="Aquaculture">Aquaculture</option>
+                        <option value="Horticulture">Horticulture</option>
+                        <option value="Fish farming">Fish farming</option>
+                        <option value="Forestry">Forestry, agro-forestry</option>
+                        <option value="Services">Services</option>
+                        <option value="Technologies">Crop, animal and fish technologies</option>
+                      </select>
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-700 mb-3">Areas of Mentorship Engagement (Select all that apply):</label>
@@ -1551,6 +1656,15 @@ export default function DiasporaForm() {
                           onChange={(c) =>
                             updateFormData({
                               sectionH: { ...formData.sectionH, mentorEngagementTech: c },
+                            })
+                          }
+                        />
+                        <Checkbox
+                          label="Other"
+                          checked={formData.sectionH.mentorEngagementOther}
+                          onChange={(c) =>
+                            updateFormData({
+                              sectionH: { ...formData.sectionH, mentorEngagementOther: c },
                             })
                           }
                         />
