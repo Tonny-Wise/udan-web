@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { MAINTENANCE_MODE } from '@/lib/maintenance';
 
 export function middleware(request: NextRequest) {
-  // If maintenance mode is enabled, intercept all requests and show maintenance page
+  // Allow API routes to work even in maintenance mode
+  if (request.nextUrl.pathname.startsWith('/api')) {
+    return NextResponse.next();
+  }
+
+  // If maintenance mode is enabled, intercept all public routes and show maintenance page
   if (MAINTENANCE_MODE) {
     // Rewrite to a maintenance endpoint but preserve the URL
     const url = request.nextUrl.clone();
