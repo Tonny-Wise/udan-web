@@ -43,9 +43,9 @@ export default function MaintenancePage() {
             <Image 
               src="/images/icons/whatsapp.png" 
               alt="WhatsApp" 
-              width={24} 
-              height={24}
-              className="w-6 h-6"
+              width={32} 
+              height={32}
+              className="w-8 h-8 object-contain"
             />
             Chat with us
           </a>
