@@ -7,12 +7,14 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // If maintenance mode is enabled, intercept all public routes and show maintenance page
+  // Allow maintenance page itself to load
+  if (request.nextUrl.pathname === '/_maintenance') {
+    return NextResponse.next();
+  }
+
+  // If maintenance mode is enabled, redirect all public routes to maintenance page
   if (MAINTENANCE_MODE) {
-    // Rewrite to a maintenance endpoint but preserve the URL
-    const url = request.nextUrl.clone();
-    url.pathname = '/_maintenance';
-    return NextResponse.rewrite(url);
+    return NextResponse.redirect(new URL('/_maintenance', request.url));
   }
 
   // Otherwise, allow normal request processing
@@ -23,6 +25,6 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // Match all routes except:
-    '/((?!api|_next/static|_next/image|favicon.ico|_maintenance).*)',
+    '/((?!api|_next/static|_next/image|favicon.ico).*)',
   ],
 };
